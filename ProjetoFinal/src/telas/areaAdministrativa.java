@@ -37,9 +37,16 @@ public class areaAdministrativa extends javax.swing.JFrame {
         botaoClientesEnd = new javax.swing.JButton();
         botaoFunciCargo = new javax.swing.JButton();
         botaoClientesAnim = new javax.swing.JButton();
+        botaoAtualizarCliente = new javax.swing.JButton();
+        botaoAtualizarAnimal = new javax.swing.JButton();
+        botaoAtualizarFuncionarios = new javax.swing.JButton();
+        botaoCadastrarFuncionarios = new javax.swing.JButton();
+        botaoCadastrarAnimais = new javax.swing.JButton();
+        botaoExcluirAnimal = new javax.swing.JButton();
+        botaoExcluirFuncionarios = new javax.swing.JButton();
+        botaoExcluirCliente = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tabelaRelatorios = new javax.swing.JTable();
-        jButton2 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -93,6 +100,62 @@ public class areaAdministrativa extends javax.swing.JFrame {
         botaoClientesAnim.addActionListener(this::botaoClientesAnimActionPerformed);
         getContentPane().add(botaoClientesAnim, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 390, 360, 50));
 
+        botaoAtualizarCliente.setBackground(new java.awt.Color(134, 105, 189));
+        botaoAtualizarCliente.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        botaoAtualizarCliente.setForeground(new java.awt.Color(255, 255, 255));
+        botaoAtualizarCliente.setText("Atualizar Cliente");
+        botaoAtualizarCliente.addActionListener(this::botaoAtualizarClienteActionPerformed);
+        getContentPane().add(botaoAtualizarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 390, 240, 50));
+
+        botaoAtualizarAnimal.setBackground(new java.awt.Color(134, 105, 189));
+        botaoAtualizarAnimal.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        botaoAtualizarAnimal.setForeground(new java.awt.Color(255, 255, 255));
+        botaoAtualizarAnimal.setText("Atualizar Animal");
+        botaoAtualizarAnimal.addActionListener(this::botaoAtualizarAnimalActionPerformed);
+        getContentPane().add(botaoAtualizarAnimal, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 310, 240, 50));
+
+        botaoAtualizarFuncionarios.setBackground(new java.awt.Color(134, 105, 189));
+        botaoAtualizarFuncionarios.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        botaoAtualizarFuncionarios.setForeground(new java.awt.Color(255, 255, 255));
+        botaoAtualizarFuncionarios.setText("Atualizar Funcionário");
+        botaoAtualizarFuncionarios.addActionListener(this::botaoAtualizarFuncionariosActionPerformed);
+        getContentPane().add(botaoAtualizarFuncionarios, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 310, 240, 50));
+
+        botaoCadastrarFuncionarios.setBackground(new java.awt.Color(134, 105, 189));
+        botaoCadastrarFuncionarios.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        botaoCadastrarFuncionarios.setForeground(new java.awt.Color(255, 255, 255));
+        botaoCadastrarFuncionarios.setText("Cadastrar Funcionário");
+        botaoCadastrarFuncionarios.addActionListener(this::botaoCadastrarFuncionariosActionPerformed);
+        getContentPane().add(botaoCadastrarFuncionarios, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 240, 240, 50));
+
+        botaoCadastrarAnimais.setBackground(new java.awt.Color(134, 105, 189));
+        botaoCadastrarAnimais.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        botaoCadastrarAnimais.setForeground(new java.awt.Color(255, 255, 255));
+        botaoCadastrarAnimais.setText("Cadastrar Animal");
+        botaoCadastrarAnimais.addActionListener(this::botaoCadastrarAnimaisActionPerformed);
+        getContentPane().add(botaoCadastrarAnimais, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 240, 240, 50));
+
+        botaoExcluirAnimal.setBackground(new java.awt.Color(134, 105, 189));
+        botaoExcluirAnimal.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        botaoExcluirAnimal.setForeground(new java.awt.Color(255, 255, 255));
+        botaoExcluirAnimal.setText("Excluir Animal");
+        botaoExcluirAnimal.addActionListener(this::botaoExcluirAnimalActionPerformed);
+        getContentPane().add(botaoExcluirAnimal, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 570, 240, 50));
+
+        botaoExcluirFuncionarios.setBackground(new java.awt.Color(134, 105, 189));
+        botaoExcluirFuncionarios.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        botaoExcluirFuncionarios.setForeground(new java.awt.Color(255, 255, 255));
+        botaoExcluirFuncionarios.setText("Excluir Funcionário");
+        botaoExcluirFuncionarios.addActionListener(this::botaoExcluirFuncionariosActionPerformed);
+        getContentPane().add(botaoExcluirFuncionarios, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 570, 240, 50));
+
+        botaoExcluirCliente.setBackground(new java.awt.Color(134, 105, 189));
+        botaoExcluirCliente.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        botaoExcluirCliente.setForeground(new java.awt.Color(255, 255, 255));
+        botaoExcluirCliente.setText("Excluir Cliente");
+        botaoExcluirCliente.addActionListener(this::botaoExcluirClienteActionPerformed);
+        getContentPane().add(botaoExcluirCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 650, 240, 50));
+
         tabelaRelatorios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -107,9 +170,6 @@ public class areaAdministrativa extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tabelaRelatorios);
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(92, 457, 730, 290));
-
-        jButton2.setText("Cadastrar Animais");
-        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 240, -1, -1));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/Patinhas area adm(1).png"))); // NOI18N
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1520, 810));
@@ -148,6 +208,38 @@ public class areaAdministrativa extends javax.swing.JFrame {
         tabelaRelatorios.setModel(dao.consultarClientesEndereco());
     }//GEN-LAST:event_botaoClientesEndActionPerformed
 
+    private void botaoCadastrarAnimaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoCadastrarAnimaisActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botaoCadastrarAnimaisActionPerformed
+
+    private void botaoCadastrarFuncionariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoCadastrarFuncionariosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botaoCadastrarFuncionariosActionPerformed
+
+    private void botaoAtualizarAnimalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarAnimalActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botaoAtualizarAnimalActionPerformed
+
+    private void botaoAtualizarFuncionariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarFuncionariosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botaoAtualizarFuncionariosActionPerformed
+
+    private void botaoAtualizarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarClienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botaoAtualizarClienteActionPerformed
+
+    private void botaoExcluirAnimalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirAnimalActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botaoExcluirAnimalActionPerformed
+
+    private void botaoExcluirFuncionariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirFuncionariosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botaoExcluirFuncionariosActionPerformed
+
+    private void botaoExcluirClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirClienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_botaoExcluirClienteActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -176,12 +268,19 @@ public class areaAdministrativa extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botaoAnimaisDis;
     private javax.swing.JButton botaoAnimaisEsp;
+    private javax.swing.JButton botaoAtualizarAnimal;
+    private javax.swing.JButton botaoAtualizarCliente;
+    private javax.swing.JButton botaoAtualizarFuncionarios;
+    private javax.swing.JButton botaoCadastrarAnimais;
+    private javax.swing.JButton botaoCadastrarFuncionarios;
     private javax.swing.JButton botaoClientesAnim;
     private javax.swing.JButton botaoClientesEnd;
+    private javax.swing.JButton botaoExcluirAnimal;
+    private javax.swing.JButton botaoExcluirCliente;
+    private javax.swing.JButton botaoExcluirFuncionarios;
     private javax.swing.JButton botaoFunciCargo;
     private javax.swing.JButton botaoQuantStatus;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tabelaRelatorios;
