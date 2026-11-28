@@ -7,9 +7,11 @@ package telas;
 import dao.AnimalDAO;
 import dao.FuncionarioDAO;
 import dao.ClienteDAO;
+
 import model.Animal;
 import model.Cliente;
 import model.Funcionario;
+
 import javax.swing.JOptionPane;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
@@ -25,6 +27,8 @@ public class telaAtualizacoes extends javax.swing.JFrame {
 
     private String tipo;
     private ArrayList<Animal> listaAnimais = new ArrayList<>();
+    private ArrayList<Cliente> listaClientes = new ArrayList<>();
+    private ArrayList<Funcionario> listaFuncionarios = new ArrayList<>();
 
     /**
      * Creates new form telaAtualizacoes
@@ -77,7 +81,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
 
             else if(tipo.equals ("Cliente")){
     
-                ClienteDAO dao = new clienteDAO();
+                ClienteDAO dao = new ClienteDAO();
     
                 listaClientes = dao.listarClientes();
     
@@ -116,7 +120,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                     new String[]{"ID", "Nome", "CPF", "Cargo"}
                 );
     
-                for(Funcionario funcionario = consultarTodos){
+                for(Funcionario funcionario: listaFuncionarios){
     
                      modelo.addRow(new Object[]{
                         funcionario.getIdPessoa(),
@@ -349,6 +353,15 @@ public class telaAtualizacoes extends javax.swing.JFrame {
 
     private void botaoSalvarAlteracoesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSalvarAlteracoesActionPerformed
 
+        int linha = tblRegistros.getSelectedRow();
+
+        if (linha == -1) {
+            JOptionPane.showMessageDialog(this, "Selecione um registro da tabela!");
+            return;
+        }
+        
+        int id = Integer.parseInt(tblRegistros.getValueAt(linha, 0).toString());
+        
         if (tipo.equals("Animal")) {
 
             int linha = tblRegistros.getSelectedRow();
@@ -357,8 +370,6 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Selecione um animal da tabela. ");
                 return;
             }
-
-            int idAnimal = Integer.parseInt(tblRegistros.getValueAt(linha, 0).toString());
 
             String nome = txtNome.getText();
             String especie = txtEspecie.getText();
@@ -378,7 +389,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                 int idade = Integer.parseInt(idadeTexto);
 
                 Animal animal = new Animal(
-                        idAnimal,
+                        id,
                         nome,
                         especie,
                         raca,
@@ -389,6 +400,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
 
                 AnimalDAO dao = new AnimalDAO();
                 dao.atualizar(animal);
+                carregarTabela();
 
             } catch (NumberFormatException e) {
 
@@ -396,30 +408,169 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                         "Digite uma idade válida!");
             }
         }
+
+        else if(tipo.equals ("Cliente")){
+            
+            String nome = txtNomeCliente.getText();
+            String cpf = txtCpf.getText();
+            String telefone = txtTelefone.getText();
+            String email = txtEmail.getText();
+            String nascimento = txtNascimento.getText();
+            String moradia = txtMoradia.getText();
+    
+            if (nome.isEmpty() || cpf.isEmpty() || telefone.isEmpty() || email.isEmpty() || nascimento.isEmpty() || moradia.isEmpty()) {
+    
+                    JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
+                    return;
+                }
+
+                
+            Cliente clienteSelecionado = null;
+    
+            for (Cliente cliente: listaClientes){
+    
+                if(cliente.getIdPessoa() == id){
+                    clienteSelecionado = cliente;
+                    break;
+                }
+            }
+    
+            if (clienteSelecionado != null) {
+    
+                Cliente clienteAtualizado = new Cliente(
+                        nascimento,
+                        moradia,
+                        id,
+                        nome,
+                        cpf,
+                        telefone,
+                        email,
+                        clienteSelecionado.getEndereco()
+                );
+    
+                ClienteDAO dao = new ClienteDAO();
+                dao.atualizar(clienteAtualizado);
+    
+                carregarTabela();
+            }
+        }
+        
+
+        else if(tipo.equals ("Funcionario")){
+
+            String nome = txtNomeFuncionario.getText();
+            String cpf = txtCpfFunc.getText();
+            String telefone = txtTelefoneFunc.getText();
+            String email = txtEmailFunc.getText();
+            String cargo = txtCargo.getText();
+            String matriculaTexto = txtMatricula.getText();
+
+            if (nome.isEmpty() || cpf.isEmpty() || telefone.isEmpty() || email.isEmpty() || cargo.isEmpty() || matriculaTexto.isEmpty()) {
+    
+                    JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
+                    return;
+                }
+
+            try{
+
+                int matricula = Integer.parseInt(matriculaTexto);
+
+                Funcionario funcionarioSelecionado = null;
+    
+                for (Funcionario funcionario: listaFuncionarios){
+    
+                    if(funcionario.getIdPessoa() == id){
+                        funcionarioSelecionado = funcionario;
+                        break;
+                    }
+                }
+    
+                if (funcionarioSelecionado != null) {
+    
+                    Funcionario funcionarioAtualizado = new Funcionario(
+                            cargo,
+                            matricula,
+                            id,
+                            nome,
+                            cpf,
+                            telefone,
+                            email,
+                            funcionarioSelecionado.getEndereco()
+                    );
+    
+                    FuncionarioDAO dao = new FuncionarioDAO();
+                    dao.atualizar(funcionarioAtualizado);
+    
+                    carregarTabela();
+                }
+            }catch (NumberFormatException e){
+    
+                    JOptionPane.showMessageDialog(this, "Digite uma matrícula válida! ");
+                    
+            }
+        }
+        
     }//GEN-LAST:event_botaoSalvarAlteracoesActionPerformed
 
     private void tblRegistrosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRegistrosMouseClicked
 
         int linha = tblRegistros.getSelectedRow();
-
+    
         if (linha >= 0) {
-
-            int idAnimal = Integer.parseInt(
+    
+            int id = Integer.parseInt(
                     tblRegistros.getValueAt(linha, 0).toString()
             );
-
-            for (Animal animal : listaAnimais) {
-
-                if (animal.getIdAnimal() == idAnimal) {
-
-                    txtNome.setText(animal.getNomeAnimal());
-                    txtEspecie.setText(animal.getEspecie());
-                    txtRaca.setText(animal.getRaca());
-                    txtIdade.setText(String.valueOf(animal.getIdadeAproximada()));
-                    txtSexo.setText(animal.getSexo());
-                    txtPorte.setText(animal.getPorte());
-
-                    break;
+    
+            if (tipo.equals("Animal")) {
+    
+                for (Animal animal : listaAnimais) {
+    
+                    if (animal.getIdAnimal() == id) {
+    
+                        txtNome.setText(animal.getNomeAnimal());
+                        txtEspecie.setText(animal.getEspecie());
+                        txtRaca.setText(animal.getRaca());
+                        txtIdade.setText(String.valueOf(animal.getIdadeAproximada()));
+                        txtSexo.setText(animal.getSexo());
+                        txtPorte.setText(animal.getPorte());
+    
+                        break;
+                    }
+                }
+    
+            } else if (tipo.equals("Cliente")) {
+    
+                for (Cliente cliente : listaClientes) {
+    
+                    if (cliente.getIdPessoa() == id) {
+    
+                        txtNomeCliente.setText(cliente.getNome());
+                        txtCpf.setText(cliente.getCpf());
+                        txtTelefone.setText(cliente.getTelefone());
+                        txtEmail.setText(cliente.getEmail());
+                        txtNasciemento.setText(cliente.getDataNascimento());
+                        txtMoradia.setText(cliente.getTipoMoradia());
+    
+                        break;
+                    }
+                }
+    
+            } else if (tipo.equals("Funcionario")) {
+    
+                for (Funcionario funcionario : listaFuncionarios) {
+    
+                    if (funcionario.getIdPessoa() == id) {
+    
+                        txtNomeFuncionario.setText(funcionario.getNome());
+                        txtCpfFunc.setText(funcionario.getCpf());
+                        txtTelefoneFunc.setText(funcionario.getTelefone());
+                        txtEmailFunc.setText(funcionario.getEmail());
+                        txtCargo.setText(funcionario.getCargo());
+                        txtMatricula.setText(String.valueOf(funcionario.getMatricula()));
+    
+                        break;
+                    }
                 }
             }
         }
