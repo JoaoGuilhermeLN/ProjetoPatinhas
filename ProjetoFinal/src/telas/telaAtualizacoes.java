@@ -8,6 +8,8 @@ import dao.AnimalDAO;
 import dao.FuncionarioDAO;
 import dao.ClienteDAO;
 import model.Animal;
+import model.Cliente;
+import model.Funcionario;
 import javax.swing.JOptionPane;
 import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
@@ -72,7 +74,59 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                 });
             }
         }
-    }
+
+            else if(tipo.equals ("Cliente")){
+    
+                ClienteDAO dao = new clienteDAO();
+    
+                listaClientes = dao.listarClientes();
+    
+                DefaultTableModel modelo =
+                        (DefaultTableModel) tblRegistros.getModel();
+        
+                modelo.setRowCount(0);
+    
+                modelo.setColumnIdentifiers(
+                    new String[]{"ID", "Nome", "CPF", "Telefone"}
+                );
+    
+                for(Cliente cliente: listaClientes){
+                    
+                    modelo.addRow(new Object[]{
+                        cliente.getIdPessoa(),
+                        cliente.getNome(),
+                        cliente.getCpf(),
+                        cliente.getTelefone()
+                    });
+                }
+            }
+    
+            else if(tipo.equals ("Funcionario")){
+    
+                FuncionarioDAO dao = new FuncionarioDAO();
+    
+                listaFuncionarios = dao.consultarTodos();
+    
+                DefaultTableModel modelo =
+                        (DefaultTableModel) tblRegistros.getModel();
+        
+                modelo.setRowCount(0);
+    
+                modelo.setColumnIdentifiers(
+                    new String[]{"ID", "Nome", "CPF", "Cargo"}
+                );
+    
+                for(Funcionario funcionario = consultarTodos){
+    
+                     modelo.addRow(new Object[]{
+                        funcionario.getIdPessoa(),
+                        funcionario.getNome(),
+                        funcionario.getCpf(),
+                        funcionario.getCargo()
+                    });
+                }
+            }
+        }
     
 
     /**
