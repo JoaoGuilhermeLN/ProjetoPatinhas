@@ -4,6 +4,14 @@
  */
 package telas;
 
+import dao.AnimalDAO;
+import dao.FuncionarioDAO;
+import dao.ClienteDAO;
+import model.Animal;
+import javax.swing.JOptionPane;
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Alex
@@ -12,12 +20,59 @@ public class telaAtualizacoes extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(telaAtualizacoes.class.getName());
 
+    private String tipo;
+    private ArrayList<Animal> listaAnimais = new ArrayList<>();
+
     /**
      * Creates new form telaAtualizacoes
      */
-    public telaAtualizacoes() {
+    public telaAtualizacoes(String tipo) {
         initComponents();
+
+        this.tipo = tipo;
+
+        configurarTela();
+        carregarTabela();
     }
+
+    private void configurarTela(){
+
+        java.awt.CardLayout layout =
+            (java.awt.CardLayout) painelDados.getLayout();
+
+    layout.show(painelDados, tipo);
+        
+    }
+
+    public void carregarTabela(){
+
+            if (tipo.equals ("Animal")) {
+    
+            AnimalDAO dao = new AnimalDAO();
+    
+            listaAnimais = dao.consultarTodos();
+    
+            DefaultTableModel modelo =
+                    (DefaultTableModel) tblRegistros.getModel();
+    
+            modelo.setRowCount(0);
+    
+            modelo.setColumnIdentifiers(
+                    new String[]{"ID", "Nome", "Espécie", "Raça"}
+            );
+    
+            for (Animal animal : listaAnimais) {
+    
+                modelo.addRow(new Object[]{
+                    animal.getIdAnimal(),
+                    animal.getNomeAnimal(),
+                    animal.getEspecie(),
+                    animal.getRaca()
+                });
+            }
+        }
+    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -233,7 +288,54 @@ public class telaAtualizacoes extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void botaoSalvarAlteracoesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSalvarAlteracoesActionPerformed
+
+        if(tipo.equals ("Animal")){
+
+            int linha = tblRegistros.getSelectedRow();
+
+            if (linha == -1){
+                JOptionPane.showMessageDialog(this, "Selecione um animal da tabela. ");
+                return;
+            }
+
+            int idAnimal = Integer.parseInt(tblRegistros.getValueAt(linha, 0).toString());
+
+            String nome = txtNome.getText();
+            String especie = txtEspecie.getText();
+            String raca = txtRaca.getText();
+            String idadeTexto = txtIdade.getText();
+            String sexo = txtSexo.getText();
+            String porte = txtPorte.getText();
+
+            if(nome.isEmpty() || especie.isEmpty() || raca.isEmpty() || idadeTexto.isEmpty() || sexo.isEmpty() || porte.isEmpty()){
+
+                JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
+                return;
+            }
+
+            try{
+
+                int idade = Integer.parseInt(idadeTexto);
+
+                    Animal animal = new Animal(
+                            idAnimal,
+                            nome,
+                            especie,
+                            raca,
+                            idade,
+                            sexo,
+                            porte
+                    );
         
+                    AnimalDAO dao = new AnimalDAO();
+                    dao.atualizar(animal);
+        
+                } catch (NumberFormatException e) {
+        
+                    JOptionPane.showMessageDialog(this,
+                            "Digite uma idade válida!");
+                }
+            }
     }//GEN-LAST:event_botaoSalvarAlteracoesActionPerformed
 
     /**
@@ -258,7 +360,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new telaAtualizacoes().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new telaAtualizacoes("Animal").setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
