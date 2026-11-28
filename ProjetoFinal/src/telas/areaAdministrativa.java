@@ -221,27 +221,39 @@ public class areaAdministrativa extends javax.swing.JFrame {
     }//GEN-LAST:event_botaoCadastrarFuncionariosActionPerformed
 
     private void botaoAtualizarAnimalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarAnimalActionPerformed
-        
+        telaAtualizacoes tela = new telaAtualizacoes();
+        tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_botaoAtualizarAnimalActionPerformed
 
     private void botaoAtualizarFuncionariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarFuncionariosActionPerformed
-        // TODO add your handling code here:
+        telaAtualizacoes tela = new telaAtualizacoes();
+        tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_botaoAtualizarFuncionariosActionPerformed
 
     private void botaoAtualizarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarClienteActionPerformed
-        // TODO add your handling code here:
+        telaAtualizacoes tela = new telaAtualizacoes();
+        tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_botaoAtualizarClienteActionPerformed
 
     private void botaoExcluirAnimalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirAnimalActionPerformed
-        // TODO add your handling code here:
+        telaExclusoes tela = new telaExclusoes();
+        tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_botaoExcluirAnimalActionPerformed
 
     private void botaoExcluirFuncionariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirFuncionariosActionPerformed
-        // TODO add your handling code here:
+        telaExclusoes tela = new telaExclusoes();
+        tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_botaoExcluirFuncionariosActionPerformed
 
     private void botaoExcluirClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirClienteActionPerformed
-        // TODO add your handling code here:
+        telaExclusoes tela = new telaExclusoes();
+        tela.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_botaoExcluirClienteActionPerformed
 
     /**
