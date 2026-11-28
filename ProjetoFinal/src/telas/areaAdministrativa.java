@@ -221,19 +221,19 @@ public class areaAdministrativa extends javax.swing.JFrame {
     }//GEN-LAST:event_botaoCadastrarFuncionariosActionPerformed
 
     private void botaoAtualizarAnimalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarAnimalActionPerformed
-        telaAtualizacoes tela = new telaAtualizacoes();
+        telaAtualizacoes tela = new telaAtualizacoes("Animal");
         tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_botaoAtualizarAnimalActionPerformed
 
     private void botaoAtualizarFuncionariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarFuncionariosActionPerformed
-        telaAtualizacoes tela = new telaAtualizacoes();
+        telaAtualizacoes tela = new telaAtualizacoes("Funcionario");
         tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_botaoAtualizarFuncionariosActionPerformed
 
     private void botaoAtualizarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoAtualizarClienteActionPerformed
-        telaAtualizacoes tela = new telaAtualizacoes();
+        telaAtualizacoes tela = new telaAtualizacoes("Cliente");
         tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_botaoAtualizarClienteActionPerformed

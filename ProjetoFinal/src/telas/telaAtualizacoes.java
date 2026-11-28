@@ -16,6 +16,7 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author Alex
  */
+
 public class telaAtualizacoes extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(telaAtualizacoes.class.getName());
@@ -221,7 +222,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
 
         lblMatricula.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         lblMatricula.setForeground(new java.awt.Color(255, 255, 255));
-        lblMatricula.setText("Atributo 6");
+        lblMatricula.setText("Matrícula");
         painelfuncionario.add(lblMatricula, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 280, 130, -1));
         painelfuncionario.add(txtMatricula, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 310, 280, 40));
 
@@ -277,6 +278,11 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tblRegistros.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblRegistrosMouseClicked(evt);
+            }
+        });
         jScrollPane2.setViewportView(tblRegistros);
 
         getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(126, 300, 460, 420));
@@ -289,11 +295,11 @@ public class telaAtualizacoes extends javax.swing.JFrame {
 
     private void botaoSalvarAlteracoesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSalvarAlteracoesActionPerformed
 
-        if(tipo.equals ("Animal")){
+        if (tipo.equals("Animal")) {
 
             int linha = tblRegistros.getSelectedRow();
 
-            if (linha == -1){
+            if (linha == -1) {
                 JOptionPane.showMessageDialog(this, "Selecione um animal da tabela. ");
                 return;
             }
@@ -307,61 +313,88 @@ public class telaAtualizacoes extends javax.swing.JFrame {
             String sexo = txtSexo.getText();
             String porte = txtPorte.getText();
 
-            if(nome.isEmpty() || especie.isEmpty() || raca.isEmpty() || idadeTexto.isEmpty() || sexo.isEmpty() || porte.isEmpty()){
+            if (nome.isEmpty() || especie.isEmpty() || raca.isEmpty() || idadeTexto.isEmpty() || sexo.isEmpty() || porte.isEmpty()) {
 
                 JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
                 return;
             }
 
-            try{
+            try {
 
                 int idade = Integer.parseInt(idadeTexto);
 
-                    Animal animal = new Animal(
-                            idAnimal,
-                            nome,
-                            especie,
-                            raca,
-                            idade,
-                            sexo,
-                            porte
-                    );
-        
-                    AnimalDAO dao = new AnimalDAO();
-                    dao.atualizar(animal);
-        
-                } catch (NumberFormatException e) {
-        
-                    JOptionPane.showMessageDialog(this,
-                            "Digite uma idade válida!");
+                Animal animal = new Animal(
+                        idAnimal,
+                        nome,
+                        especie,
+                        raca,
+                        idade,
+                        sexo,
+                        porte
+                );
+
+                AnimalDAO dao = new AnimalDAO();
+                dao.atualizar(animal);
+
+            } catch (NumberFormatException e) {
+
+                JOptionPane.showMessageDialog(this,
+                        "Digite uma idade válida!");
+            }
+        }
+    }//GEN-LAST:event_botaoSalvarAlteracoesActionPerformed
+
+    private void tblRegistrosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRegistrosMouseClicked
+
+        int linha = tblRegistros.getSelectedRow();
+
+        if (linha >= 0) {
+
+            int idAnimal = Integer.parseInt(
+                    tblRegistros.getValueAt(linha, 0).toString()
+            );
+
+            for (Animal animal : listaAnimais) {
+
+                if (animal.getIdAnimal() == idAnimal) {
+
+                    txtNome.setText(animal.getNomeAnimal());
+                    txtEspecie.setText(animal.getEspecie());
+                    txtRaca.setText(animal.getRaca());
+                    txtIdade.setText(String.valueOf(animal.getIdadeAproximada()));
+                    txtSexo.setText(animal.getSexo());
+                    txtPorte.setText(animal.getPorte());
+
+                    break;
                 }
             }
-    }//GEN-LAST:event_botaoSalvarAlteracoesActionPerformed
+        }
+    }//GEN-LAST:event_tblRegistrosMouseClicked
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+    /* Set the Nimbus look and feel */
+    //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+    /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
+     */
+    try {
+        for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+            if ("Nimbus".equals(info.getName())) {
+                javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                break;
             }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new telaAtualizacoes("Animal").setVisible(true));
+    } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+        logger.log(java.util.logging.Level.SEVERE, null, ex);
     }
+    //</editor-fold>
+
+    /* Create and display the form */
+    java.awt.EventQueue.invokeLater(() -> new telaAtualizacoes("Animal").setVisible(true));
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botaoSalvarAlteracoes;
