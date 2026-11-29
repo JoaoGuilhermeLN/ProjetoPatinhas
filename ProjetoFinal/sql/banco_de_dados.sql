@@ -77,7 +77,7 @@ CREATE TABLE IF NOT EXISTS Solicitacao (
     dataSolicitacao DATE NOT NULL,
     status ENUM('Pendente', 'Aprovada', 'Recusada')
 	DEFAULT 'Pendente'
-	NOT NULL
+	NOT NULL,
 
     FOREIGN KEY (idCliente) REFERENCES Cliente(idPessoa),
     FOREIGN KEY (idAnimal) REFERENCES Animal(idAnimal)
@@ -86,9 +86,9 @@ CREATE TABLE IF NOT EXISTS Solicitacao (
 -- Animais disponíveis
 select *
 from animal
-where status = 'Disponível';
+where status = 'Disponivel';
 
--- Quantidade de animais disponíveis
+-- Quantidade de animais no catalógo
 select status, count(*) as quantidade
 from Animal 
 group by status;
