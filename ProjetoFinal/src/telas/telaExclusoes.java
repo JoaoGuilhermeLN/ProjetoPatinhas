@@ -4,6 +4,18 @@
  */
 package telas;
 
+import dao.AnimalDAO;
+import dao.FuncionarioDAO;
+import dao.ClienteDAO;
+
+import model.Animal;
+import model.Cliente;
+import model.Funcionario;
+
+import javax.swing.JOptionPane;
+import java.util.ArrayList;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Alex
@@ -12,12 +24,93 @@ public class telaExclusoes extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(telaExclusoes.class.getName());
 
+    private String tipo;
+    private ArrayList<Animal> listaAnimais = new ArrayList<>();
+    private ArrayList<Cliente> listaClientes = new ArrayList<>();
+    private ArrayList<Funcionario> listaFuncionarios = new ArrayList<>();
+
+
     /**
      * Creates new form telaExclusoes
      */
-    public telaExclusoes() {
+    public telaExclusoes(String tipo) {
         initComponents();
+
+        this.tipo = tipo;
+
+        carregarTabela();
     }
+
+    public void carregarTabela(){
+
+        DefaultTableModel modelo =
+        (DefaultTableModel) tblRegistros.getModel();
+
+        modelo.setRowCount(0);
+
+        if (tipo.equals ("Animal")) {
+    
+        AnimalDAO dao = new AnimalDAO();
+    
+        listaAnimais = dao.consultarTodos();
+    
+        modelo.setColumnIdentifiers(
+            new String[]{"ID", "Nome", "Espécie", "Raça"}
+        );
+            
+            for (Animal animal : listaAnimais) {
+    
+                modelo.addRow(new Object[]{
+                    animal.getIdAnimal(),
+                    animal.getNomeAnimal(),
+                    animal.getEspecie(),
+                    animal.getRaca()
+                });
+            }
+        }
+
+            else if(tipo.equals ("Cliente")){
+    
+                ClienteDAO dao = new ClienteDAO();
+    
+                listaClientes = dao.listarClientes();
+    
+                modelo.setColumnIdentifiers(
+                    new String[]{"ID", "Nome", "CPF", "Telefone"}
+                );
+    
+                for(Cliente cliente: listaClientes){
+                    
+                    modelo.addRow(new Object[]{
+                        cliente.getIdPessoa(),
+                        cliente.getNome(),
+                        cliente.getCpf(),
+                        cliente.getTelefone()
+                    });
+                }
+            }
+    
+            else if(tipo.equals ("Funcionario")){
+    
+                FuncionarioDAO dao = new FuncionarioDAO();
+    
+                listaFuncionarios = dao.consultarTodos();
+    
+                modelo.setColumnIdentifiers(
+                    new String[]{"ID", "Nome", "CPF", "Cargo"}
+                );
+    
+                for(Funcionario funcionario: listaFuncionarios){
+    
+                     modelo.addRow(new Object[]{
+                        funcionario.getIdPessoa(),
+                        funcionario.getNome(),
+                        funcionario.getCpf(),
+                        funcionario.getCargo()
+                    });
+                }
+            }
+        }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -65,6 +158,49 @@ public class telaExclusoes extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+
+        int linha = tblRegistros.getSelectedRow();
+
+        if(linha == -1){
+
+            JOptionPane.showMessageDialog(this, "Selecione um registro da tabela.");
+            return;
+            
+        }
+
+        int id = Integer.parseInt(
+        tblRegistros.getValueAt(linha, 0).toString()
+        );
+
+        int confirmacao = JOptionPane.showConfirmDialog(this, "Deseja excluir este registro?",
+                                                       "Confirmar",
+                                                       JOptionPane.YES_NO_OPTION);
+
+        if(confirmacao != JOptionPane.YES_OPTION){
+            return;
+        }
+
+        if(tipo.equals ("Animal")){
+
+            AnimalDAO dao = new AnimalDAO();
+            dao.remover(id);
+            
+        }
+
+        else if(tipo.equals("Cliente")){
+
+            ClienteDAO dao = new ClienteDAO();
+            dao.remover(id);
+                
+        }
+
+        else if(tipo.equals("Funcionario")){
+
+            FuncionarioDAO dao = new FuncionarioDAO();
+            dao.remover(id);
+        }
+
+        carregarTabela();
         
     }//GEN-LAST:event_btnExcluirActionPerformed
 
