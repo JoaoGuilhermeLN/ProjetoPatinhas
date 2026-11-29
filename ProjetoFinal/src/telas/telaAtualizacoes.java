@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package telas;
 
 import dao.AnimalDAO;
@@ -20,9 +17,8 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author Alex
  */
-
 public class telaAtualizacoes extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(telaAtualizacoes.class.getName());
 
     private String tipo;
@@ -42,34 +38,34 @@ public class telaAtualizacoes extends javax.swing.JFrame {
         carregarTabela();
     }
 
-    private void configurarTela(){
+    private void configurarTela() {
 
-        java.awt.CardLayout layout =
-            (java.awt.CardLayout) painelDados.getLayout();
+        java.awt.CardLayout layout
+                = (java.awt.CardLayout) painelDados.getLayout();
 
-    layout.show(painelDados, tipo);
-        
+        layout.show(painelDados, tipo);
+
     }
 
-    public void carregarTabela(){
+    public void carregarTabela() {
 
-            if (tipo.equals ("Animal")) {
-    
+        if (tipo.equals("Animal")) {
+
             AnimalDAO dao = new AnimalDAO();
-    
+
             listaAnimais = dao.consultarTodos();
-    
-            DefaultTableModel modelo =
-                    (DefaultTableModel) tblRegistros.getModel();
-    
+
+            DefaultTableModel modelo
+                    = (DefaultTableModel) tblRegistros.getModel();
+
             modelo.setRowCount(0);
-    
+
             modelo.setColumnIdentifiers(
                     new String[]{"ID", "Nome", "Espécie", "Raça"}
             );
-    
+
             for (Animal animal : listaAnimais) {
-    
+
                 modelo.addRow(new Object[]{
                     animal.getIdAnimal(),
                     animal.getNomeAnimal(),
@@ -77,61 +73,56 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                     animal.getRaca()
                 });
             }
-        }
+        } else if (tipo.equals("Cliente")) {
 
-            else if(tipo.equals ("Cliente")){
-    
-                ClienteDAO dao = new ClienteDAO();
-    
-                listaClientes = dao.listarClientes();
-    
-                DefaultTableModel modelo =
-                        (DefaultTableModel) tblRegistros.getModel();
-        
-                modelo.setRowCount(0);
-    
-                modelo.setColumnIdentifiers(
+            ClienteDAO dao = new ClienteDAO();
+
+            listaClientes = dao.listarClientes();
+
+            DefaultTableModel modelo
+                    = (DefaultTableModel) tblRegistros.getModel();
+
+            modelo.setRowCount(0);
+
+            modelo.setColumnIdentifiers(
                     new String[]{"ID", "Nome", "CPF", "Telefone"}
-                );
-    
-                for(Cliente cliente: listaClientes){
-                    
-                    modelo.addRow(new Object[]{
-                        cliente.getIdPessoa(),
-                        cliente.getNome(),
-                        cliente.getCpf(),
-                        cliente.getTelefone()
-                    });
-                }
+            );
+
+            for (Cliente cliente : listaClientes) {
+
+                modelo.addRow(new Object[]{
+                    cliente.getIdPessoa(),
+                    cliente.getNome(),
+                    cliente.getCpf(),
+                    cliente.getTelefone()
+                });
             }
-    
-            else if(tipo.equals ("Funcionario")){
-    
-                FuncionarioDAO dao = new FuncionarioDAO();
-    
-                listaFuncionarios = dao.consultarTodos();
-    
-                DefaultTableModel modelo =
-                        (DefaultTableModel) tblRegistros.getModel();
-        
-                modelo.setRowCount(0);
-    
-                modelo.setColumnIdentifiers(
+        } else if (tipo.equals("Funcionario")) {
+
+            FuncionarioDAO dao = new FuncionarioDAO();
+
+            listaFuncionarios = dao.consultarTodos();
+
+            DefaultTableModel modelo
+                    = (DefaultTableModel) tblRegistros.getModel();
+
+            modelo.setRowCount(0);
+
+            modelo.setColumnIdentifiers(
                     new String[]{"ID", "Nome", "CPF", "Cargo"}
-                );
-    
-                for(Funcionario funcionario: listaFuncionarios){
-    
-                     modelo.addRow(new Object[]{
-                        funcionario.getIdPessoa(),
-                        funcionario.getNome(),
-                        funcionario.getCpf(),
-                        funcionario.getCargo()
-                    });
-                }
+            );
+
+            for (Funcionario funcionario : listaFuncionarios) {
+
+                modelo.addRow(new Object[]{
+                    funcionario.getIdPessoa(),
+                    funcionario.getNome(),
+                    funcionario.getCpf(),
+                    funcionario.getCargo()
+                });
             }
         }
-    
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -142,6 +133,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnSair = new javax.swing.JButton();
         painelDados = new javax.swing.JPanel();
         painelAnimal = new javax.swing.JPanel();
         lblPorte = new javax.swing.JLabel();
@@ -160,7 +152,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
         lblMoradia = new javax.swing.JLabel();
         txtMoradia = new javax.swing.JTextField();
         lblNascimento = new javax.swing.JLabel();
-        txtNasciemento = new javax.swing.JTextField();
+        txtNascimento = new javax.swing.JTextField();
         lblEmail = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
         lblTelefone = new javax.swing.JLabel();
@@ -189,6 +181,10 @@ public class telaAtualizacoes extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnSair.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/botao sair - Copia.png"))); // NOI18N
+        btnSair.addActionListener(this::btnSairActionPerformed);
+        getContentPane().add(btnSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(1280, 130, 40, 50));
 
         painelDados.setOpaque(false);
         painelDados.setLayout(new java.awt.CardLayout());
@@ -247,7 +243,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
         lblNascimento.setForeground(new java.awt.Color(255, 255, 255));
         lblNascimento.setText("Nascimento");
         painelCliente.add(lblNascimento, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 170, 130, -1));
-        painelCliente.add(txtNasciemento, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 200, 280, 40));
+        painelCliente.add(txtNascimento, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 200, 280, 40));
 
         lblEmail.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
         lblEmail.setForeground(new java.awt.Color(255, 255, 255));
@@ -359,17 +355,10 @@ public class telaAtualizacoes extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Selecione um registro da tabela!");
             return;
         }
-        
+
         int id = Integer.parseInt(tblRegistros.getValueAt(linha, 0).toString());
-        
+
         if (tipo.equals("Animal")) {
-
-            int linha = tblRegistros.getSelectedRow();
-
-            if (linha == -1) {
-                JOptionPane.showMessageDialog(this, "Selecione um animal da tabela. ");
-                return;
-            }
 
             String nome = txtNome.getText();
             String especie = txtEspecie.getText();
@@ -407,36 +396,33 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this,
                         "Digite uma idade válida!");
             }
-        }
+        } else if (tipo.equals("Cliente")) {
 
-        else if(tipo.equals ("Cliente")){
-            
             String nome = txtNomeCliente.getText();
             String cpf = txtCpf.getText();
             String telefone = txtTelefone.getText();
             String email = txtEmail.getText();
             String nascimento = txtNascimento.getText();
             String moradia = txtMoradia.getText();
-    
-            if (nome.isEmpty() || cpf.isEmpty() || telefone.isEmpty() || email.isEmpty() || nascimento.isEmpty() || moradia.isEmpty()) {
-    
-                    JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
-                    return;
-                }
 
-                
+            if (nome.isEmpty() || cpf.isEmpty() || telefone.isEmpty() || email.isEmpty() || nascimento.isEmpty() || moradia.isEmpty()) {
+
+                JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
+                return;
+            }
+
             Cliente clienteSelecionado = null;
-    
-            for (Cliente cliente: listaClientes){
-    
-                if(cliente.getIdPessoa() == id){
+
+            for (Cliente cliente : listaClientes) {
+
+                if (cliente.getIdPessoa() == id) {
                     clienteSelecionado = cliente;
                     break;
                 }
             }
-    
+
             if (clienteSelecionado != null) {
-    
+
                 Cliente clienteAtualizado = new Cliente(
                         nascimento,
                         moradia,
@@ -447,16 +433,13 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                         email,
                         clienteSelecionado.getEndereco()
                 );
-    
+
                 ClienteDAO dao = new ClienteDAO();
                 dao.atualizar(clienteAtualizado);
-    
+
                 carregarTabela();
             }
-        }
-        
-
-        else if(tipo.equals ("Funcionario")){
+        } else if (tipo.equals("Funcionario")) {
 
             String nome = txtNomeFuncionario.getText();
             String cpf = txtCpfFunc.getText();
@@ -466,27 +449,27 @@ public class telaAtualizacoes extends javax.swing.JFrame {
             String matriculaTexto = txtMatricula.getText();
 
             if (nome.isEmpty() || cpf.isEmpty() || telefone.isEmpty() || email.isEmpty() || cargo.isEmpty() || matriculaTexto.isEmpty()) {
-    
-                    JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
-                    return;
-                }
 
-            try{
+                JOptionPane.showMessageDialog(this, "Preencha todos os campos!");
+                return;
+            }
+
+            try {
 
                 int matricula = Integer.parseInt(matriculaTexto);
 
                 Funcionario funcionarioSelecionado = null;
-    
-                for (Funcionario funcionario: listaFuncionarios){
-    
-                    if(funcionario.getIdPessoa() == id){
+
+                for (Funcionario funcionario : listaFuncionarios) {
+
+                    if (funcionario.getIdPessoa() == id) {
                         funcionarioSelecionado = funcionario;
                         break;
                     }
                 }
-    
+
                 if (funcionarioSelecionado != null) {
-    
+
                     Funcionario funcionarioAtualizado = new Funcionario(
                             cargo,
                             matricula,
@@ -497,78 +480,78 @@ public class telaAtualizacoes extends javax.swing.JFrame {
                             email,
                             funcionarioSelecionado.getEndereco()
                     );
-    
+
                     FuncionarioDAO dao = new FuncionarioDAO();
                     dao.atualizar(funcionarioAtualizado);
-    
+
                     carregarTabela();
                 }
-            }catch (NumberFormatException e){
-    
-                    JOptionPane.showMessageDialog(this, "Digite uma matrícula válida! ");
-                    
+            } catch (NumberFormatException e) {
+
+                JOptionPane.showMessageDialog(this, "Digite uma matrícula válida! ");
+
             }
         }
-        
+
     }//GEN-LAST:event_botaoSalvarAlteracoesActionPerformed
 
     private void tblRegistrosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRegistrosMouseClicked
 
         int linha = tblRegistros.getSelectedRow();
-    
+
         if (linha >= 0) {
-    
+
             int id = Integer.parseInt(
                     tblRegistros.getValueAt(linha, 0).toString()
             );
-    
+
             if (tipo.equals("Animal")) {
-    
+
                 for (Animal animal : listaAnimais) {
-    
+
                     if (animal.getIdAnimal() == id) {
-    
+
                         txtNome.setText(animal.getNomeAnimal());
                         txtEspecie.setText(animal.getEspecie());
                         txtRaca.setText(animal.getRaca());
                         txtIdade.setText(String.valueOf(animal.getIdadeAproximada()));
                         txtSexo.setText(animal.getSexo());
                         txtPorte.setText(animal.getPorte());
-    
+
                         break;
                     }
                 }
-    
+
             } else if (tipo.equals("Cliente")) {
-    
+
                 for (Cliente cliente : listaClientes) {
-    
+
                     if (cliente.getIdPessoa() == id) {
-    
+
                         txtNomeCliente.setText(cliente.getNome());
                         txtCpf.setText(cliente.getCpf());
                         txtTelefone.setText(cliente.getTelefone());
                         txtEmail.setText(cliente.getEmail());
-                        txtNasciemento.setText(cliente.getDataNascimento());
+                        txtNascimento.setText(cliente.getDataNascimento());
                         txtMoradia.setText(cliente.getTipoMoradia());
-    
+
                         break;
                     }
                 }
-    
+
             } else if (tipo.equals("Funcionario")) {
-    
+
                 for (Funcionario funcionario : listaFuncionarios) {
-    
+
                     if (funcionario.getIdPessoa() == id) {
-    
+
                         txtNomeFuncionario.setText(funcionario.getNome());
                         txtCpfFunc.setText(funcionario.getCpf());
                         txtTelefoneFunc.setText(funcionario.getTelefone());
                         txtEmailFunc.setText(funcionario.getEmail());
                         txtCargo.setText(funcionario.getCargo());
                         txtMatricula.setText(String.valueOf(funcionario.getMatricula()));
-    
+
                         break;
                     }
                 }
@@ -576,33 +559,43 @@ public class telaAtualizacoes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_tblRegistrosMouseClicked
 
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+
+        areaAdministrativa tela = new areaAdministrativa();
+
+        tela.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnSairActionPerformed
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-    /* Set the Nimbus look and feel */
-    //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-    /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-     */
-    try {
-        for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-            if ("Nimbus".equals(info.getName())) {
-                javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                break;
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
             }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-    } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-        logger.log(java.util.logging.Level.SEVERE, null, ex);
-    }
-    //</editor-fold>
+        //</editor-fold>
 
-    /* Create and display the form */
-    java.awt.EventQueue.invokeLater(() -> new telaAtualizacoes("Animal").setVisible(true));
-}
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new telaAtualizacoes("Animal").setVisible(true));
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton botaoSalvarAlteracoes;
+    private javax.swing.JButton btnSair;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblCargo;
@@ -637,7 +630,7 @@ public class telaAtualizacoes extends javax.swing.JFrame {
     private javax.swing.JTextField txtIdade;
     private javax.swing.JTextField txtMatricula;
     private javax.swing.JTextField txtMoradia;
-    private javax.swing.JTextField txtNasciemento;
+    private javax.swing.JTextField txtNascimento;
     private javax.swing.JTextField txtNome;
     private javax.swing.JTextField txtNomeCliente;
     private javax.swing.JTextField txtNomeFuncionario;

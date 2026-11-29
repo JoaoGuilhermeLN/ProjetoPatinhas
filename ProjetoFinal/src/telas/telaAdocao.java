@@ -38,12 +38,17 @@ public class telaAdocao extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnSair = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
         btnSolicitacoes = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnSair.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/botao sair - Copia.png"))); // NOI18N
+        btnSair.addActionListener(this::btnSairActionPerformed);
+        getContentPane().add(btnSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 80, 40, 50));
 
         jButton1.setBackground(new java.awt.Color(134, 105, 189));
         jButton1.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
@@ -94,6 +99,15 @@ public class telaAdocao extends javax.swing.JFrame {
         this.dispose();   
     }//GEN-LAST:event_btnSolicitacoesActionPerformed
 
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+
+        menuPrincipal tela = new menuPrincipal();
+
+        tela.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnSairActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -120,6 +134,7 @@ public class telaAdocao extends javax.swing.JFrame {
 }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSair;
     private javax.swing.JButton btnSolicitacoes;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel2;

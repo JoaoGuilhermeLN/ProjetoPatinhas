@@ -148,13 +148,13 @@ public class cadastroAnimais extends javax.swing.JFrame {
         });
         getContentPane().add(btnCadastro, new org.netbeans.lib.awtextra.AbsoluteConstraints(643, 700, 230, -1));
 
-        btnSair.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/botao sair.png"))); // NOI18N
+        btnSair.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/botao sair - Copia.png"))); // NOI18N
         btnSair.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnSairActionPerformed(evt);
             }
         });
-        getContentPane().add(btnSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(1350, 120, 40, 50));
+        getContentPane().add(btnSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(1270, 130, 40, 50));
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/cadastro animais.png"))); // NOI18N
         getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));

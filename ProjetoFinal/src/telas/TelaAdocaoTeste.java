@@ -30,15 +30,6 @@ public class TelaAdocaoTeste extends javax.swing.JFrame {
     public TelaAdocaoTeste(Usuario usuario) {
         initComponents();
         this.usuario = usuario;
-
-        Dimension tela = Toolkit.getDefaultToolkit().getScreenSize();
-
-        int largura = (int) (tela.width * 0.90);
-        int altura = (int) (tela.height * 0.90);
-
-        setSize(largura, altura);
-        setLocationRelativeTo(null);
-
         // Organizar os cartões em 5 colunas
         painelAnimais.setLayout(
                 new java.awt.GridLayout(0, 5, 15, 15)

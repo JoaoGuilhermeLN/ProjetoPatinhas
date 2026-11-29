@@ -35,6 +35,7 @@ public class TelaCadastroFunc extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnSair = new javax.swing.JButton();
         txtNome = new javax.swing.JTextField();
         txtCpf = new javax.swing.JFormattedTextField();
         txtTelefone = new javax.swing.JFormattedTextField();
@@ -55,6 +56,10 @@ public class TelaCadastroFunc extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnSair.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/botao sair - Copia.png"))); // NOI18N
+        btnSair.addActionListener(this::btnSairActionPerformed);
+        getContentPane().add(btnSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 100, 40, 50));
 
         txtNome.addActionListener(this::txtNomeActionPerformed);
         getContentPane().add(txtNome, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 290, 430, 30));
@@ -268,6 +273,15 @@ public class TelaCadastroFunc extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtConfirmSenhaActionPerformed
 
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+
+        areaAdministrativa tela = new areaAdministrativa();
+
+        tela.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnSairActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -295,6 +309,7 @@ public class TelaCadastroFunc extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCadastrar;
+    private javax.swing.JButton btnSair;
     private javax.swing.JComboBox<String> cmbEstado;
     private javax.swing.JLabel fundo;
     private javax.swing.JTextField txtCargo;

@@ -100,6 +100,7 @@ public class CardAnimal extends javax.swing.JPanel {
         btnAdotar = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(255, 255, 255));
+        setOpaque(false);
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblFoto.setText("foto");

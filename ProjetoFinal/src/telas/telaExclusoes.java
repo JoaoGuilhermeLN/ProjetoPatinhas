@@ -121,13 +121,18 @@ public class telaExclusoes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnSair = new javax.swing.JButton();
         btnExcluir = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblRegistros = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnSair.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/botao sair - Copia.png"))); // NOI18N
+        btnSair.addActionListener(this::btnSairActionPerformed);
+        getContentPane().add(btnSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(1270, 120, 40, 50));
 
         btnExcluir.setBackground(new java.awt.Color(134, 105, 189));
         btnExcluir.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
@@ -136,7 +141,7 @@ public class telaExclusoes extends javax.swing.JFrame {
         btnExcluir.addActionListener(this::btnExcluirActionPerformed);
         getContentPane().add(btnExcluir, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 610, 360, 50));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblRegistros.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -147,7 +152,7 @@ public class telaExclusoes extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(tblRegistros);
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 300, 670, 290));
 
@@ -204,6 +209,15 @@ public class telaExclusoes extends javax.swing.JFrame {
         
     }//GEN-LAST:event_btnExcluirActionPerformed
 
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+
+        areaAdministrativa tela = new areaAdministrativa();
+
+        tela.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnSairActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -226,13 +240,14 @@ public class telaExclusoes extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new telaExclusoes().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new telaExclusoes("Animal").setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnExcluir;
+    private javax.swing.JButton btnSair;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable tblRegistros;
     // End of variables declaration//GEN-END:variables
 }

@@ -30,13 +30,14 @@ public class areaAdministrativa extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton1 = new javax.swing.JButton();
+        brnSair = new javax.swing.JButton();
         botaoAnimaisDis = new javax.swing.JButton();
         botaoQuantStatus = new javax.swing.JButton();
         botaoAnimaisEsp = new javax.swing.JButton();
         botaoClientesEnd = new javax.swing.JButton();
         botaoFunciCargo = new javax.swing.JButton();
         botaoClientesAnim = new javax.swing.JButton();
+        botaoVerSolicitacoes = new javax.swing.JButton();
         botaoAtualizarCliente = new javax.swing.JButton();
         botaoAtualizarAnimal = new javax.swing.JButton();
         botaoAtualizarFuncionarios = new javax.swing.JButton();
@@ -52,11 +53,12 @@ public class areaAdministrativa extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jButton1.setBackground(new java.awt.Color(134, 105, 189));
-        jButton1.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Sair");
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1350, 130, -1, -1));
+        brnSair.setBackground(new java.awt.Color(134, 105, 189));
+        brnSair.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        brnSair.setForeground(new java.awt.Color(255, 255, 255));
+        brnSair.setText("Sair");
+        brnSair.addActionListener(this::brnSairActionPerformed);
+        getContentPane().add(brnSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(1326, 130, 110, -1));
 
         botaoAnimaisDis.setBackground(new java.awt.Color(134, 105, 189));
         botaoAnimaisDis.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
@@ -100,12 +102,19 @@ public class areaAdministrativa extends javax.swing.JFrame {
         botaoClientesAnim.addActionListener(this::botaoClientesAnimActionPerformed);
         getContentPane().add(botaoClientesAnim, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 390, 360, 50));
 
+        botaoVerSolicitacoes.setBackground(new java.awt.Color(134, 105, 189));
+        botaoVerSolicitacoes.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        botaoVerSolicitacoes.setForeground(new java.awt.Color(255, 255, 255));
+        botaoVerSolicitacoes.setText("Ver Solicitações");
+        botaoVerSolicitacoes.addActionListener(this::botaoVerSolicitacoesActionPerformed);
+        getContentPane().add(botaoVerSolicitacoes, new org.netbeans.lib.awtextra.AbsoluteConstraints(1160, 380, 240, 50));
+
         botaoAtualizarCliente.setBackground(new java.awt.Color(134, 105, 189));
         botaoAtualizarCliente.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
         botaoAtualizarCliente.setForeground(new java.awt.Color(255, 255, 255));
         botaoAtualizarCliente.setText("Atualizar Cliente");
         botaoAtualizarCliente.addActionListener(this::botaoAtualizarClienteActionPerformed);
-        getContentPane().add(botaoAtualizarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 390, 240, 50));
+        getContentPane().add(botaoAtualizarCliente, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 380, 240, 50));
 
         botaoAtualizarAnimal.setBackground(new java.awt.Color(134, 105, 189));
         botaoAtualizarAnimal.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
@@ -239,22 +248,34 @@ public class areaAdministrativa extends javax.swing.JFrame {
     }//GEN-LAST:event_botaoAtualizarClienteActionPerformed
 
     private void botaoExcluirAnimalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirAnimalActionPerformed
-        telaExclusoes tela = new telaExclusoes();
+        telaExclusoes tela = new telaExclusoes("Animal");
         tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_botaoExcluirAnimalActionPerformed
 
     private void botaoExcluirFuncionariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirFuncionariosActionPerformed
-        telaExclusoes tela = new telaExclusoes();
+        telaExclusoes tela = new telaExclusoes("Funcionario");
         tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_botaoExcluirFuncionariosActionPerformed
 
     private void botaoExcluirClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoExcluirClienteActionPerformed
-        telaExclusoes tela = new telaExclusoes();
+        telaExclusoes tela = new telaExclusoes("Cliente");
         tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_botaoExcluirClienteActionPerformed
+
+    private void brnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_brnSairActionPerformed
+        TelaLoginUm tela = new TelaLoginUm();
+        tela.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_brnSairActionPerformed
+
+    private void botaoVerSolicitacoesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoVerSolicitacoesActionPerformed
+        TelaSolicitacoes tela = new TelaSolicitacoes();
+        tela.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_botaoVerSolicitacoesActionPerformed
 
     /**
      * @param args the command line arguments
@@ -296,7 +317,8 @@ public class areaAdministrativa extends javax.swing.JFrame {
     private javax.swing.JButton botaoExcluirFuncionarios;
     private javax.swing.JButton botaoFunciCargo;
     private javax.swing.JButton botaoQuantStatus;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton botaoVerSolicitacoes;
+    private javax.swing.JButton brnSair;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tabelaRelatorios;
