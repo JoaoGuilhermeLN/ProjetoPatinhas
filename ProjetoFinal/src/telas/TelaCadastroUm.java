@@ -181,6 +181,7 @@ public class TelaCadastroUm extends javax.swing.JFrame {
 
     private void clickEntrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_clickEntrarMouseClicked
         new TelaLoginUm().setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_clickEntrarMouseClicked
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed

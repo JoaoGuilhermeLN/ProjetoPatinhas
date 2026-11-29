@@ -77,6 +77,7 @@ public class FuncionarioDAO {
             }
         }
     }
+
     //sobrecarga pra cadastroService
     public int inserirFuncionario(Funcionario funcionario, Connection conexao)
             throws SQLException {
@@ -313,6 +314,8 @@ public class FuncionarioDAO {
 
         String sqlBuscar = "SELECT p.idEndereco FROM Funcionario f INNER JOIN Pessoa p ON f.idPessoa = p.idPessoa WHERE f.idPessoa = ?";
 
+        String sqlUsuario = "DELETE FROM Usuario WHERE idPessoa = ?";
+
         String sqlFuncionario = "DELETE FROM Funcionario WHERE idPessoa = ?";
 
         String sqlPessoa = "DELETE FROM Pessoa WHERE idPessoa = ?";
@@ -342,6 +345,13 @@ public class FuncionarioDAO {
 
                     idEndereco = rs.getInt("idEndereco");
                 }
+            }
+
+            // Remover usuário vinculado ao funcionário
+            try (PreparedStatement ps = conexao.prepareStatement(sqlUsuario)) {
+
+                ps.setInt(1, idPessoa);
+                ps.executeUpdate();
             }
 
             // Remover funcionário

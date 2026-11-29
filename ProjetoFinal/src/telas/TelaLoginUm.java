@@ -63,13 +63,13 @@ public class TelaLoginUm extends javax.swing.JFrame {
         lblVoltar.setFont(new java.awt.Font("Txt_IV50", 0, 12)); // NOI18N
         lblVoltar.setForeground(new java.awt.Color(255, 255, 255));
         lblVoltar.setText("Voltar");
-        lblVoltar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        lblVoltar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblVoltar.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lblVoltarMouseClicked(evt);
             }
         });
-        getContentPane().add(lblVoltar, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 690, -1, -1));
+        getContentPane().add(lblVoltar, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 680, -1, -1));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/tela projeto final.png"))); // NOI18N
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1520, -1));

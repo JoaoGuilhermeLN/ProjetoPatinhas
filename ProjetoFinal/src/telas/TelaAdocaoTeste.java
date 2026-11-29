@@ -68,6 +68,7 @@ public class TelaAdocaoTeste extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnSair = new javax.swing.JButton();
         btnSolicitacoes = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         scrollAnimais = new javax.swing.JScrollPane();
@@ -77,6 +78,10 @@ public class TelaAdocaoTeste extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1519, 803));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnSair.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/botao sair - Copia.png"))); // NOI18N
+        btnSair.addActionListener(this::btnSairActionPerformed);
+        getContentPane().add(btnSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 80, 40, 50));
 
         btnSolicitacoes.setBackground(new java.awt.Color(233, 233, 247));
         btnSolicitacoes.setFont(new java.awt.Font("Segoe UI", 1, 21)); // NOI18N
@@ -126,6 +131,15 @@ public class TelaAdocaoTeste extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnSolicitacoesActionPerformed
 
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+
+        telaAdocao tela = new telaAdocao();
+
+        tela.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnSairActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -152,6 +166,7 @@ public class TelaAdocaoTeste extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSair;
     private javax.swing.JButton btnSolicitacoes;
     private javax.swing.JLabel fundoPatinhas;
     private javax.swing.JPanel jPanel1;

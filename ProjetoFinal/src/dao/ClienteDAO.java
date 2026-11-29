@@ -1,4 +1,3 @@
-
 package dao;
 
 import conexao.Conexao;
@@ -81,45 +80,45 @@ public class ClienteDAO {
             }
         }
     }
-    
+
     // sobrecarga de métodos
     public int inserirCliente(Cliente cliente, Connection conexao)
-        throws SQLException {
+            throws SQLException {
 
-    String sql = "INSERT INTO Cliente (idPessoa, dataNascimento, tipoMoradia) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO Cliente (idPessoa, dataNascimento, tipoMoradia) VALUES (?, ?, ?)";
 
-    // Cadastrar endereço
-    EnderecoDAO enderecoDAO = new EnderecoDAO(conexao);
+        // Cadastrar endereço
+        EnderecoDAO enderecoDAO = new EnderecoDAO(conexao);
 
-    int idEndereco = enderecoDAO.inserirEndereco(cliente.getEndereco());
+        int idEndereco = enderecoDAO.inserirEndereco(cliente.getEndereco());
 
-    if (idEndereco <= 0) {
-        throw new SQLException("Erro ao cadastrar endereço.");
-    }
-
-    // Cadastrar pessoa
-    PessoaDAO pessoaDAO = new PessoaDAO(conexao);
-
-    int idPessoa = pessoaDAO.inserirPessoa(cliente);
-
-    if (idPessoa <= 0) {
-        throw new SQLException("Erro ao cadastrar pessoa.");
-    }
-
-    // Cadastrar cliente
-    try (PreparedStatement ps = conexao.prepareStatement(sql)) {
-
-        ps.setInt(1, idPessoa);
-        ps.setDate(2, java.sql.Date.valueOf(cliente.getDataNascimento()));
-        ps.setString(3, cliente.getTipoMoradia());
-
-        if (ps.executeUpdate() == 0) {
-            throw new SQLException("Erro ao cadastrar cliente.");
+        if (idEndereco <= 0) {
+            throw new SQLException("Erro ao cadastrar endereço.");
         }
-    }
 
-    return idPessoa;
-}
+        // Cadastrar pessoa
+        PessoaDAO pessoaDAO = new PessoaDAO(conexao);
+
+        int idPessoa = pessoaDAO.inserirPessoa(cliente);
+
+        if (idPessoa <= 0) {
+            throw new SQLException("Erro ao cadastrar pessoa.");
+        }
+
+        // Cadastrar cliente
+        try (PreparedStatement ps = conexao.prepareStatement(sql)) {
+
+            ps.setInt(1, idPessoa);
+            ps.setDate(2, java.sql.Date.valueOf(cliente.getDataNascimento()));
+            ps.setString(3, cliente.getTipoMoradia());
+
+            if (ps.executeUpdate() == 0) {
+                throw new SQLException("Erro ao cadastrar cliente.");
+            }
+        }
+
+        return idPessoa;
+    }
 
     // LISTAR TODOS OS CLIENTES
     public ArrayList<Cliente> listarClientes() {
@@ -133,8 +132,7 @@ public class ClienteDAO {
             return clientes;
         }
 
-        try (PreparedStatement ps = conexao.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+        try (PreparedStatement ps = conexao.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
 
@@ -324,6 +322,8 @@ public class ClienteDAO {
 
         String sqlAdocao = "SELECT 1 FROM Adocao WHERE idCliente = ? LIMIT 1";
 
+        String sqlUsuario = "DELETE FROM Usuario WHERE idPessoa = ?";
+
         String sqlCliente = "DELETE FROM Cliente WHERE idPessoa = ?";
 
         String sqlPessoa = "DELETE FROM Pessoa WHERE idPessoa = ?";
@@ -380,7 +380,13 @@ public class ClienteDAO {
                     }
                 }
             }
+            // Remover usuário vinculado ao cliente
+            try (PreparedStatement ps = conexao.prepareStatement(sqlUsuario)) {
 
+                ps.setInt(1, idPessoa);
+                ps.executeUpdate();
+            }
+            
             // 4. Remover cliente
             try (PreparedStatement ps = conexao.prepareStatement(sqlCliente)) {
 
