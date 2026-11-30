@@ -88,7 +88,7 @@ select *
 from animal
 where status = 'Disponivel';
 
--- Quantidade de animais no catalógo
+-- Quantidade de animais no catálogo
 select status, count(*) as quantidade
 from Animal 
 group by status;
