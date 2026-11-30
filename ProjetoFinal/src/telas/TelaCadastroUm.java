@@ -38,6 +38,7 @@ public class TelaCadastroUm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnSair = new javax.swing.JButton();
         txtNome = new javax.swing.JTextField();
         txtCpf = new javax.swing.JFormattedTextField();
         txtTelefone = new javax.swing.JFormattedTextField();
@@ -61,6 +62,10 @@ public class TelaCadastroUm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnSair.setIcon(new javax.swing.ImageIcon(getClass().getResource("/telas/botao sair - Copia.png"))); // NOI18N
+        btnSair.addActionListener(this::btnSairActionPerformed);
+        getContentPane().add(btnSair, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 50, 40, 50));
 
         txtNome.addActionListener(this::txtNomeActionPerformed);
         getContentPane().add(txtNome, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 290, 430, 30));
@@ -341,6 +346,15 @@ public class TelaCadastroUm extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnManualActionPerformed
 
+    private void btnSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSairActionPerformed
+
+        menuPrincipal tela = new menuPrincipal();
+
+        tela.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnSairActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -369,6 +383,7 @@ public class TelaCadastroUm extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCadastrar;
     private javax.swing.JButton btnManual;
+    private javax.swing.JButton btnSair;
     private javax.swing.JLabel clickEntrar;
     private javax.swing.JComboBox<String> cmbEstado;
     private javax.swing.JLabel jLabel2;
