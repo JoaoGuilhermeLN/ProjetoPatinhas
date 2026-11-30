@@ -121,6 +121,7 @@ public class TelaMinhasSolicitacoes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnManual = new javax.swing.JButton();
         lblPendentes = new javax.swing.JLabel();
         lblAprovadas = new javax.swing.JLabel();
         lblRecusadas = new javax.swing.JLabel();
@@ -135,6 +136,18 @@ public class TelaMinhasSolicitacoes extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnManual.setBackground(new java.awt.Color(134, 105, 189));
+        btnManual.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        btnManual.setForeground(new java.awt.Color(255, 255, 255));
+        btnManual.setText("ⓘ Ajuda");
+        btnManual.setToolTipText("Abrir manual do usuário");
+        btnManual.setBorderPainted(false);
+        btnManual.setContentAreaFilled(false);
+        btnManual.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnManual.setFocusPainted(false);
+        btnManual.addActionListener(this::btnManualActionPerformed);
+        getContentPane().add(btnManual, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, -1));
 
         lblPendentes.setFont(new java.awt.Font("DialogInput", 0, 25)); // NOI18N
         lblPendentes.setText("0");
@@ -245,6 +258,38 @@ public class TelaMinhasSolicitacoes extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnVoltarActionPerformed
 
+    private void btnManualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManualActionPerformed
+        try {
+            java.io.InputStream arquivo
+            = getClass().getResourceAsStream("/manual/ManualPatinhas_Roxo.pdf");
+
+            if (arquivo == null) {
+                throw new java.io.IOException("Manual não encontrado!");
+            }
+
+            java.io.File pdf
+            = java.io.File.createTempFile("ManualPatinhas_Roxo", ".pdf");
+
+            try (arquivo) {
+                java.nio.file.Files.copy(
+                    arquivo,
+                    pdf.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                );
+            }
+
+            pdf.deleteOnExit();
+
+            java.awt.Desktop.getDesktop().open(pdf);
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Erro ao abrir o manual: " + e.getMessage()
+            );
+        }
+    }//GEN-LAST:event_btnManualActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -273,6 +318,7 @@ public class TelaMinhasSolicitacoes extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAprovadas;
     private javax.swing.JButton btnAtualizar;
+    private javax.swing.JButton btnManual;
     private javax.swing.JButton btnPendentes;
     private javax.swing.JButton btnRecusadas;
     private javax.swing.JButton btnVoltar;

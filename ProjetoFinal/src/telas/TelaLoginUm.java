@@ -20,7 +20,7 @@ public class TelaLoginUm extends javax.swing.JFrame {
      * Creates new form TelaLoginUm
      */
     public TelaLoginUm() {
-        initComponents();
+        initComponents();     
     }
 
     /**
@@ -36,6 +36,7 @@ public class TelaLoginUm extends javax.swing.JFrame {
         txtSenha = new javax.swing.JPasswordField();
         login = new javax.swing.JTextField();
         btnEntrar1 = new javax.swing.JButton();
+        btnManual = new javax.swing.JButton();
         lblVoltar = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
 
@@ -59,6 +60,18 @@ public class TelaLoginUm extends javax.swing.JFrame {
         btnEntrar1.setText("Entrar");
         btnEntrar1.addActionListener(this::btnEntrar1ActionPerformed);
         getContentPane().add(btnEntrar1, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 530, 260, 50));
+
+        btnManual.setBackground(new java.awt.Color(134, 105, 189));
+        btnManual.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        btnManual.setForeground(new java.awt.Color(255, 255, 255));
+        btnManual.setText("ⓘ Ajuda");
+        btnManual.setToolTipText("Abrir manual do usuário");
+        btnManual.setBorderPainted(false);
+        btnManual.setContentAreaFilled(false);
+        btnManual.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnManual.setFocusPainted(false);
+        btnManual.addActionListener(this::btnManualActionPerformed);
+        getContentPane().add(btnManual, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, -1));
 
         lblVoltar.setFont(new java.awt.Font("Txt_IV50", 0, 12)); // NOI18N
         lblVoltar.setForeground(new java.awt.Color(255, 255, 255));
@@ -110,8 +123,40 @@ public class TelaLoginUm extends javax.swing.JFrame {
     }//GEN-LAST:event_lblVoltarMouseClicked
 
     private void txtSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSenhaActionPerformed
-        // TODO add your handling code here:
+        btnEntrar1.doClick();//entrar com enter
     }//GEN-LAST:event_txtSenhaActionPerformed
+
+    private void btnManualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManualActionPerformed
+        try {
+            java.io.InputStream arquivo
+            = getClass().getResourceAsStream("/manual/ManualPatinhas_Roxo.pdf");
+
+            if (arquivo == null) {
+                throw new java.io.IOException("Manual não encontrado!");
+            }
+
+            java.io.File pdf
+            = java.io.File.createTempFile("ManualPatinhas_Roxo", ".pdf");
+
+            try (arquivo) {
+                java.nio.file.Files.copy(
+                    arquivo,
+                    pdf.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                );
+            }
+
+            pdf.deleteOnExit();
+
+            java.awt.Desktop.getDesktop().open(pdf);
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Erro ao abrir o manual: " + e.getMessage()
+            );
+        }
+    }//GEN-LAST:event_btnManualActionPerformed
 
     /**
      * @param args the command line arguments
@@ -141,6 +186,7 @@ public class TelaLoginUm extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCadastrar;
     private javax.swing.JButton btnEntrar1;
+    private javax.swing.JButton btnManual;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblVoltar;
     private javax.swing.JTextField login;

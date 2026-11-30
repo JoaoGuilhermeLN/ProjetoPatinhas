@@ -53,6 +53,7 @@ public class TelaCadastroUm extends javax.swing.JFrame {
         txtLogin = new javax.swing.JTextField();
         txtSenha = new javax.swing.JPasswordField();
         txtConfirmSenha = new javax.swing.JPasswordField();
+        btnManual = new javax.swing.JButton();
         btnCadastrar = new javax.swing.JButton();
         clickEntrar = new javax.swing.JLabel();
         texto = new javax.swing.JLabel();
@@ -117,6 +118,18 @@ public class TelaCadastroUm extends javax.swing.JFrame {
         getContentPane().add(txtLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 290, 430, 30));
         getContentPane().add(txtSenha, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 360, 430, 30));
         getContentPane().add(txtConfirmSenha, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 430, 430, 30));
+
+        btnManual.setBackground(new java.awt.Color(134, 105, 189));
+        btnManual.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        btnManual.setForeground(new java.awt.Color(255, 255, 255));
+        btnManual.setText("ⓘ Ajuda");
+        btnManual.setToolTipText("Abrir manual do usuário");
+        btnManual.setBorderPainted(false);
+        btnManual.setContentAreaFilled(false);
+        btnManual.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnManual.setFocusPainted(false);
+        btnManual.addActionListener(this::btnManualActionPerformed);
+        getContentPane().add(btnManual, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, -1));
 
         btnCadastrar.setBackground(new java.awt.Color(153, 153, 255));
         btnCadastrar.setFont(new java.awt.Font("Artifakt Element Black", 0, 12)); // NOI18N
@@ -296,6 +309,38 @@ public class TelaCadastroUm extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
+    private void btnManualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManualActionPerformed
+        try {
+            java.io.InputStream arquivo
+            = getClass().getResourceAsStream("/manual/ManualPatinhas_Roxo.pdf");
+
+            if (arquivo == null) {
+                throw new java.io.IOException("Manual não encontrado!");
+            }
+
+            java.io.File pdf
+            = java.io.File.createTempFile("ManualPatinhas_Roxo", ".pdf");
+
+            try (arquivo) {
+                java.nio.file.Files.copy(
+                    arquivo,
+                    pdf.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                );
+            }
+
+            pdf.deleteOnExit();
+
+            java.awt.Desktop.getDesktop().open(pdf);
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Erro ao abrir o manual: " + e.getMessage()
+            );
+        }
+    }//GEN-LAST:event_btnManualActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -323,6 +368,7 @@ public class TelaCadastroUm extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCadastrar;
+    private javax.swing.JButton btnManual;
     private javax.swing.JLabel clickEntrar;
     private javax.swing.JComboBox<String> cmbEstado;
     private javax.swing.JLabel jLabel2;

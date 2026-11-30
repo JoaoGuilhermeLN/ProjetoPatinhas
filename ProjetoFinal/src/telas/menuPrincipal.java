@@ -9,7 +9,7 @@ package telas;
  * @author Aluno
  */
 public class menuPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(menuPrincipal.class.getName());
 
     /**
@@ -40,6 +40,7 @@ public class menuPrincipal extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         botaoEntrar = new javax.swing.JButton();
         jSeparator1 = new javax.swing.JSeparator();
+        btnManual = new javax.swing.JButton();
         botaoVerAnimais = new javax.swing.JButton();
         botaoCadastrar = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
@@ -87,6 +88,18 @@ public class menuPrincipal extends javax.swing.JFrame {
         botaoEntrar.addActionListener(this::botaoEntrarActionPerformed);
         jPanel1.add(botaoEntrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(1360, 90, 120, 50));
         jPanel1.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 1520, -1));
+
+        btnManual.setBackground(new java.awt.Color(134, 105, 189));
+        btnManual.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        btnManual.setForeground(new java.awt.Color(255, 255, 255));
+        btnManual.setText("ⓘ Ajuda");
+        btnManual.setToolTipText("Abrir manual do usuário");
+        btnManual.setBorderPainted(false);
+        btnManual.setContentAreaFilled(false);
+        btnManual.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnManual.setFocusPainted(false);
+        btnManual.addActionListener(this::btnManualActionPerformed);
+        jPanel1.add(btnManual, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, -1));
 
         botaoVerAnimais.setBackground(new java.awt.Color(134, 105, 189));
         botaoVerAnimais.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
@@ -143,6 +156,38 @@ public class menuPrincipal extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_botaoCadastrarActionPerformed
 
+    private void btnManualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManualActionPerformed
+        try {
+            java.io.InputStream arquivo
+                    = getClass().getResourceAsStream("/manual/ManualPatinhas_Roxo.pdf");
+
+            if (arquivo == null) {
+                throw new java.io.IOException("Manual não encontrado!");
+            }
+
+            java.io.File pdf
+                    = java.io.File.createTempFile("ManualPatinhas_Roxo", ".pdf");
+
+            try (arquivo) {
+                java.nio.file.Files.copy(
+                        arquivo,
+                        pdf.toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                );
+            }
+
+            pdf.deleteOnExit();
+
+            java.awt.Desktop.getDesktop().open(pdf);
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Erro ao abrir o manual: " + e.getMessage()
+            );
+        }
+    }//GEN-LAST:event_btnManualActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -172,6 +217,7 @@ public class menuPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton botaoCadastrar;
     private javax.swing.JButton botaoEntrar;
     private javax.swing.JButton botaoVerAnimais;
+    private javax.swing.JButton btnManual;
     private java.awt.Canvas canvas1;
     private javax.swing.JDialog jDialog1;
     private javax.swing.JLabel jLabel1;

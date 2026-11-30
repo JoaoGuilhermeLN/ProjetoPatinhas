@@ -70,6 +70,7 @@ public class TelaAdocaoTeste extends javax.swing.JFrame {
 
         btnSair = new javax.swing.JButton();
         btnSolicitacoes = new javax.swing.JButton();
+        btnManual = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         scrollAnimais = new javax.swing.JScrollPane();
         painelAnimais = new javax.swing.JPanel();
@@ -91,6 +92,18 @@ public class TelaAdocaoTeste extends javax.swing.JFrame {
         btnSolicitacoes.setFocusPainted(false);
         btnSolicitacoes.addActionListener(this::btnSolicitacoesActionPerformed);
         getContentPane().add(btnSolicitacoes, new org.netbeans.lib.awtextra.AbsoluteConstraints(1050, 80, 230, 60));
+
+        btnManual.setBackground(new java.awt.Color(134, 105, 189));
+        btnManual.setFont(new java.awt.Font("Artifakt Element Black", 0, 14)); // NOI18N
+        btnManual.setForeground(new java.awt.Color(255, 255, 255));
+        btnManual.setText("ⓘ Ajuda");
+        btnManual.setToolTipText("Abrir manual do usuário");
+        btnManual.setBorderPainted(false);
+        btnManual.setContentAreaFilled(false);
+        btnManual.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnManual.setFocusPainted(false);
+        btnManual.addActionListener(this::btnManualActionPerformed);
+        getContentPane().add(btnManual, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, -1));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -140,6 +153,38 @@ public class TelaAdocaoTeste extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnSairActionPerformed
 
+    private void btnManualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManualActionPerformed
+        try {
+            java.io.InputStream arquivo
+            = getClass().getResourceAsStream("/manual/ManualPatinhas_Roxo.pdf");
+
+            if (arquivo == null) {
+                throw new java.io.IOException("Manual não encontrado!");
+            }
+
+            java.io.File pdf
+            = java.io.File.createTempFile("ManualPatinhas_Roxo", ".pdf");
+
+            try (arquivo) {
+                java.nio.file.Files.copy(
+                    arquivo,
+                    pdf.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                );
+            }
+
+            pdf.deleteOnExit();
+
+            java.awt.Desktop.getDesktop().open(pdf);
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Erro ao abrir o manual: " + e.getMessage()
+            );
+        }
+    }//GEN-LAST:event_btnManualActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -166,6 +211,7 @@ public class TelaAdocaoTeste extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnManual;
     private javax.swing.JButton btnSair;
     private javax.swing.JButton btnSolicitacoes;
     private javax.swing.JLabel fundoPatinhas;
