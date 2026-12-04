@@ -1,4 +1,4 @@
-# 🐾 Patinhas — Centro de Adoção Animal
+#  Patinhas — Centro de Adoção Animal
 
 ## Sobre o projeto
 
@@ -39,7 +39,7 @@ O sistema busca organizar o processo de adoção, permitindo que clientes visual
 
 1. Instale o JDK e o MySQL.
 2. Execute o script `banco_patinhas.sql` para criar o banco de dados.
-3. Copie o arquivo `config.properties.example` e renomeie a cópia para `config.properties`.
+3. Copie o arquivo `config.properties.exemplo` e renomeie a cópia para `config.properties`.
 4. Configure o usuário e a senha do seu MySQL.
 5. Abra o projeto no NetBeans.
 6. Verifique se o driver JDBC está configurado.
