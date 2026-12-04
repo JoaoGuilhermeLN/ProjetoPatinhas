@@ -137,6 +137,58 @@ p.nome as cliente,
 ad.dataAdocao
 from Adocao ad
 inner join Animal a 
+
+-- insert dos animais cadastrados inicialmente	
+USE patinhas;
+
+INSERT INTO Animal
+(nome, especie, raca, idadeAproximada, sexo, porte, status)
+VALUES
+-- Cachorros
+('Louella', 'Cachorro', 'Chow-chow', 1, 'Fêmea', 'Pequeno', 'Disponivel'),
+('Thor', 'Cachorro', 'Labrador', 3, 'Macho', 'Grande', 'Disponivel'),
+('Mel', 'Cachorro', 'SRD', 2, 'Fêmea', 'Pequeno', 'Disponivel'),
+('Max', 'Cachorro', 'Golden Retriever', 5, 'Macho', 'Grande', 'Disponivel'),
+('Bidu', 'Cachorro', 'Pinscher', 3, 'Macho', 'Pequeno', 'Disponivel'),
+('Bella', 'Cachorro', 'Beagle', 3, 'Fêmea', 'Médio', 'Disponivel'),
+('Chico', 'Cachorro', 'Dachshund', 2, 'Macho', 'Pequeno', 'Disponivel'),
+
+-- Gatos
+('Luna', 'Gato', 'Siamês', 1, 'Fêmea', 'Pequeno', 'Disponivel'),
+('Amora', 'Gato', 'SRD', 0, 'Fêmea', 'Pequeno', 'Disponivel'),
+('Oliver', 'Gato', 'SRD', 2, 'Macho', 'Pequeno', 'Disponivel'),
+('Simba', 'Gato', 'SRD', 4, 'Macho', 'Pequeno', 'Disponivel'),
+('Mingau', 'Gato', 'Angorá', 3, 'Macho', 'Pequeno', 'Disponivel'),
+('Frida', 'Gato', 'Maine Coon', 2, 'Fêmea', 'Grande', 'Disponivel'),
+('Aurora', 'Gato', 'SRD', 1, 'Fêmea', 'Pequeno', 'Disponivel');
+
+-- Cadastro do administrador do app
+USE patinhas;
+
+INSERT INTO endereco
+(rua, numero, bairro, cidade, estado, cep)
+VALUES
+('Rua Teste', '100', 'Centro', 'Arapiraca', 'AL', '57300000');
+
+SET @idEndereco = LAST_INSERT_ID();
+
+INSERT INTO pessoa
+(idEndereco, nome, cpf, telefone, email)
+VALUES
+(@idEndereco, 'Administrador', '12345678901',
+'82999999999', 'admin@patinhas.example');
+
+SET @idPessoa = LAST_INSERT_ID();
+
+INSERT INTO funcionario
+(idPessoa, cargo, matricula)
+VALUES
+(@idPessoa, 'Administrador', 1001);
+
+INSERT INTO usuario
+(idPessoa, login, senha, perfil)
+VALUES
+(@idPessoa, 'admin', 'TroquePorUmaSenhaSua', 'FUNCIONARIO');
   on ad.idAnimal = a.idAnimal
 inner join Cliente c 
   on ad.idCliente = c.idPessoa
