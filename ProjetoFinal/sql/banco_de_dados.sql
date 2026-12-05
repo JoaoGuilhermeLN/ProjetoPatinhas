@@ -188,7 +188,7 @@ VALUES
 INSERT INTO usuario
 (idPessoa, login, senha, perfil)
 VALUES
-(@idPessoa, 'admin', 'TroquePorUmaSenhaSua', 'FUNCIONARIO');
+(@idPessoa, 'admin', 'admin123', 'FUNCIONARIO');
   on ad.idAnimal = a.idAnimal
 inner join Cliente c 
   on ad.idCliente = c.idPessoa
